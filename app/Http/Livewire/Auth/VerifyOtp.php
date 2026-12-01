@@ -67,7 +67,7 @@ class VerifyOtp extends Component
             'api-key'       => config('esms.key'),
             'api-secret'    => config('esms.secret'),
             'phone'         => '6' . auth()->user()->phone_no,
-            'brand-name'    => 'KASIH AP GOLD',
+            'brand-name'    => 'CSC GOLD',
             'duration'      => 5,
         ]]);
 

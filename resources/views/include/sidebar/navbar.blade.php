@@ -1,6 +1,6 @@
 <header class="py-4 bg-gray-900  shadow-md ">
     <div class="flex items-center justify-between h-full px-6 mx-auto text-purple-600 dark:text-purple-300">
-        <h1 class="lg:block ml-6 hidden text-white font-semibold italic">Welcome to Kasih Gold</h1>
+        <h1 class="lg:block ml-6 hidden text-white font-semibold italic">Welcome to CSC Gold</h1>
         <div class="flex">
             <!-- Mobile hamburger -->
             <button class="p-1 mr-5 -ml-1 rounded-md md:hidden focus:outline-none focus:shadow-outline-purple"
