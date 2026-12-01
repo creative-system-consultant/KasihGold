@@ -8,6 +8,7 @@ use App\Models\MarketPrice;
 use App\Models\PhysicalConvert;
 use App\Models\States;
 use App\Models\ToyyibBills;
+use App\Services\ToyyibpayService;
 use Illuminate\Support\Facades\Http;
 use Livewire\Component;
 use Illuminate\Support\Str;
@@ -79,7 +80,7 @@ class PhyConfirmConversion extends Component
         $option = array(
             'userSecretKey' => config('toyyibpay.key'),
             'categoryCode' => config('toyyibpay.category'),
-            'billName' => 'Kasih AP Digital',
+            'billName' => 'CSC Digital',
             'billDescription' => 'Digital Gold to Physical Gold Conversion Postage Fee',
             'billPriceSetting' => 1,
             'billPayorInfo' => 1,
@@ -97,9 +98,7 @@ class PhyConfirmConversion extends Component
             'billChargeToCustomer' => 1
         );
 
-        $url = 'https://dev.toyyibpay.com/index.php/api/createBill';
-        $response = Http::asForm()->post($url, $option);
-        $billCode = $response[0]['BillCode'];
+        $billCode = ToyyibpayService::createBill($option);
 
         ToyyibBills::create([
             'ref_payment'       => $refPayment,
@@ -188,7 +187,7 @@ class PhyConfirmConversion extends Component
             $golds->save();
         }
 
-        return redirect('https://dev.toyyibpay.com/' . $billCode);
+        return redirect(ToyyibpayService::paymentUrl($billCode));
 
 
         // dd(0.10 - 0.10);
@@ -196,7 +195,7 @@ class PhyConfirmConversion extends Component
         // $option = array(
         //     'userSecretKey' => config('toyyibpay.key'),
         //     'categoryCode' => config('toyyibpay.category'),
-        //     'billName' => 'Kasih AP Digital',
+        //     'billName' => 'CSC Digital',
         //     'billDescription' => 'Digital Gold to Physical Gold Conversion Postage Fee',
         //     'billPriceSetting' => 1,
         //     'billPayorInfo' => 1,

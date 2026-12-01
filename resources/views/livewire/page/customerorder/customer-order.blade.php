@@ -37,7 +37,7 @@
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                            <p>Agent Kasih Gold</p>
+                            <p>Agent CSC Gold</p>
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
@@ -67,7 +67,7 @@
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                            <p>Agent Kasih Gold</p>
+                            <p>Agent CSC Gold</p>
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
@@ -97,7 +97,7 @@
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                            <p>Agent Kasih Gold</p>
+                            <p>Agent CSC Gold</p>
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
@@ -127,7 +127,7 @@
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                            <p>Agent Kasih Gold</p>
+                            <p>Agent CSC Gold</p>
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
@@ -157,7 +157,7 @@
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                            <p>Agent Kasih Gold</p>
+                            <p>Agent CSC Gold</p>
                         </x-table.table-body>
 
                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">

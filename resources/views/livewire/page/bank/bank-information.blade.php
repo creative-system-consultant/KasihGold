@@ -116,7 +116,7 @@
                                             src="{{ asset('storage/d1.png') }}"
                                             alt="">
                                         <div class="mx-3 my-3">
-                                            <h3 class="text-sm text-gray-600">Kasih Gold Digital 1g</h3>
+                                            <h3 class="text-sm text-gray-600">CSC Gold Digital 1g</h3>
                                         </div>
                                     </div>
                                     <span class="font-semibold text-gray-600 my-3">RM 210.00</span>
@@ -128,7 +128,7 @@
                                             src="{{ asset('storage/d025.png') }}"
                                             alt="">
                                         <div class="mx-3 my-3">
-                                            <h3 class="text-sm text-gray-600">Kasih Gold Digital 0.25g</h3>
+                                            <h3 class="text-sm text-gray-600">CSC Gold Digital 0.25g</h3>
                                         </div>
                                     </div>
                                     <span class="font-semibold text-gray-600 my-3">RM 50.00</span>

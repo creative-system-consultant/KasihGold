@@ -43,8 +43,8 @@
                                 @include('pages.dashboard.kap.hq')
                             @elseif (auth()->user()->isAgentKAP())
                                 @include('pages.dashboard.kap.agent')
-                            @elseif (auth()->user()->isAdminKG() || auth()->user()->isMasterDealerKG() || auth()->user()->isAgentKG() || auth()->user()->isUserKG())
-                                @include('pages.dashboard.kg.all')
+                            {{-- @elseif (auth()->user()->isAdminKG() || auth()->user()->isMasterDealerKG() || auth()->user()->isAgentKG() || auth()->user()->isUserKG())
+                                @include('pages.dashboard.kg.all') --}}
                             @endif
                         </x-general.grid>
                     @endif
@@ -91,9 +91,9 @@
                         @if (auth()->user()->isAdminKAP())
                         col-span-12 md:col-span-12 lg:col-span-12 xxl:col-span-12
                         @elseif (auth()->user()->isAgentKAP())
-                        col-span-12 md:col-span-12 lg:col-span-8 xxl:col-span-8 
+                        col-span-12 md:col-span-12 lg:col-span-8 xxl:col-span-8
                         @endif
-                        p-4 mt-8 border-2 border-gray-100 rounded-lg shadow-xl bg-gray-50 
+                        p-4 mt-8 border-2 border-gray-100 rounded-lg shadow-xl bg-gray-50
                         ">
                         <div class="flex justify-end mb-3">
                             <button onclick="window.print()" class="flex px-2 py-1 text-sm font-bold text-white bg-yellow-300 rounded cursor-pointer printHide focus:outline-none hover:bg-yellow-400">
@@ -138,7 +138,7 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr class="border-b-2 border-gray-100">
-                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">Kasih Digital <br>0.01 g</td>
+                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">CSC Digital <br>0.01 g</td>
                                                             <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">
                                                                 RM {{ number_format( array_sum($chart1->where('weight',0.01)->pluck('bought_price')->toArray()),2) }}
                                                             </td>
@@ -161,7 +161,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="border-b-2 border-gray-100">
-                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">Kasih Digital <br>0.10 g</td>
+                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">CSC Digital <br>0.10 g</td>
                                                             <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">
                                                                 RM {{ number_format( array_sum($chart1->where('weight',0.1)->pluck('bought_price')->toArray()),2) }}
                                                             </td>
@@ -184,7 +184,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="border-b-2 border-gray-100">
-                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">Kasih Digital <br>0.25 g</td>
+                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">CSC Digital <br>0.25 g</td>
                                                             <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">
                                                                 RM {{ number_format( array_sum($chart1->where('weight',0.25)->pluck('bought_price')->toArray()),2) }}
                                                             </td>
@@ -207,7 +207,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr class="border-b-2 border-gray-100">
-                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">Kasih Digital <br>1.00 g</td>
+                                                            <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">CSC Digital <br>1.00 g</td>
                                                             <td class="p-4 text-sm font-medium text-center text-gray-900 whitespace-nowrap">
                                                                 RM {{ number_format( array_sum($chart1->where('weight',1)->pluck('bought_price')->toArray()),2) }}
                                                             </td>

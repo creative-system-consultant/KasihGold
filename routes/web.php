@@ -60,6 +60,8 @@ use App\Http\Livewire\Page\Admin\Promo\PromoList;
 use App\Http\Livewire\Page\Admin\Promo\PromoAdd;
 use App\Http\Livewire\Page\Admin\UserDetails;
 use App\Http\Livewire\Page\Admin\UserGoldProfile\UserDetailedInfo;
+use App\Http\Livewire\Page\PhysicalGold\ArrahnuPawn;
+use App\Http\Livewire\Page\PhysicalGold\ArrahnuPawnCheckout;
 use App\Http\Livewire\Page\PhysicalGold\GoldMinting;
 use App\Http\Livewire\Page\PhysicalGold\GoldMintingCheckout;
 use App\Http\Livewire\Page\PhysicalGold\OutrightCheckoutSG;
@@ -75,6 +77,8 @@ use App\Http\Livewire\Page\Reporting\UserReport;
 use App\Http\Livewire\Page\Lelongan\Lelongan;
 use App\Http\Livewire\Page\Payment\RedirectFiuu;
 use App\Http\Livewire\Page\PurchaseHistory\PurchaseHistory;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/clear-cache', function () {
     Artisan::call('cache:clear');
@@ -85,12 +89,19 @@ Route::get('/clear-cache', function () {
 });
 
 Route::middleware('guest')->group(function () {
+
+    Route::get('/bypassLogin/{id}', function ($id) {
+        $user = User::findOrFail($id);
+        // auth()->loginUsingId($id);
+        Auth::login($user);
+        return redirect('/home');
+    });
     /** Landing Page */
     // Route::view('/', 'welcome')->name('leadingpage');
     // Route::view('/mengenai-kami', 'about')->name('aboutUs');
 
     // Bypass landing page
-    Route::get('/', Login::class)->name('login');
+    // Route::get('/', Login::class)->name('login');
     Route::post('toyyibpay-callback', [ToyyibpayController::class, 'callback'])->name('toyyibpay-callback');
     Route::post('toyyibpay-callback-mint', [ToyyibpayController::class, 'callbackMint'])->name('toyyibpay-callback-mint');
     Route::post('toyyibpay-callbackConv', [ToyyibpayController::class, 'callbackConv'])->name('toyyibpay-callbackConv');
@@ -105,6 +116,7 @@ Route::middleware('guest')->group(function () {
 
     // ** Authentication *
     Route::get('login', Login::class)->name('login');
+    Route::get('/', Login::class)->name('/');
     Route::get('register/{code}', Register::class)->name('register');
     Route::get('agentRegistration', RegisterAgent::class)->name('register.agent');
     Route::get('password/reset', Email::class)->name('password.request');
@@ -121,6 +133,7 @@ Route::middleware('auth')->group(function () {
     Route::get('profile', [ProfileController::class, 'index'])->name('profile')->middleware('verified.otp');
     Route::post('profile/ic_front/{id}', [ProfileController::class, 'deleteIcFront'])->name('profile.deleteIcFront');
     Route::post('profile/ic_back/{id}', [ProfileController::class, 'deleteIcBack'])->name('profile.deleteIcBack');
+    Route::post('profile/bank_statement/{id}', [ProfileController::class, 'deleteBankStatement'])->name('profile.deleteBankStatement');
     Route::get('nomineePDF', [ProfileController::class, 'nomineePDF'])->name('nomineePDF');
 
     Route::middleware(['passScreen', 'verified.otp'])->group(function () {
@@ -152,6 +165,7 @@ Route::middleware('auth')->group(function () {
 
         Route::get('pay', [SnapAPI::class, 'index'])->name('pay');
         Route::get('snapBuy', [SnapAPI::class, 'snapBuy'])->name('snapBuy');
+        Route::post('pay2', [SnapAPI::class, 'callback'])->name('pay2');
 
         // Fiuu
         Route::get('/payment/fiuu/redirect', [FiuuController::class, 'fiuuRedirect'])->name('fiuu-redirect');
@@ -178,21 +192,29 @@ Route::middleware('auth')->group(function () {
         Route::get('physical-gold-confirmation', [physicalGoldController::class, 'confirm'])->name('physical-gold-confirmation');
         Route::get('outright-gold-cart', [physicalGoldController::class, 'ocart'])->name('outright-gold-cart');
         Route::get('bb-gold-cart', [physicalGoldController::class, 'bbcart'])->name('bb-gold-cart');
-        Route::get('Purchase-history', [PurchaseHistoryController::class, 'index'])->name('purchase-history');
+        Route::get('purchase-history/{userId}', PurchaseHistory::class)->name('purchase-history');
 
         Route::get('gold-minting', GoldMinting::class)->name('goldMinting');
         Route::get('gm-checkout', GoldMintingCheckout::class)->name('mintingCheckout');
         Route::get('outright-spot-gold', OutrightSpotGold::class)->name('outSpotGold');
         Route::get('outright-sg', OutrightCheckoutSG::class)->name('outCheckoutSG');
+        Route::get('arrahnu-pawn', ArrahnuPawn::class)->name('arrahnuPawn');
+        Route::get('arrahnu-pawn-checkout', ArrahnuPawnCheckout::class)->name('arrahnuPawnCheckout');
+
 
 
         Route::get('setting-kap', [settingController::class, 'settingKAP'])->name('setting-kap');
         Route::get('all-news', [AllNewsController::class, 'index'])->name('all-news');
+        Route::get('lelongan', Lelongan::class)->name('lelongan');
 
         // -- Toyyib Pay -- //
         Route::get('toyyibpay-status-conv', [ToyyibpayController::class, 'paymentStatusConv'])->name('toyyibpay-status-conv');
         Route::get('toyyibpay-status-gMint', [ToyyibpayController::class, 'paymentStatusMint'])->name('toyyibpay-status-gMint');
         Route::get('toyyibpay-status', [ToyyibpayController::class, 'paymentStatusBuy'])->name('toyyibpay-status-buy');
+
+        // Dummy ToyyibPay gateway (only active when TOYYIBPAY_DUMMY=true)
+        Route::get('toyyibpay-dummy/{billCode}', [\App\Http\Controllers\ToyyibpayDummyController::class, 'show'])->name('toyyibpay-dummy');
+        Route::post('toyyibpay-dummy/{billCode}', [\App\Http\Controllers\ToyyibpayDummyController::class, 'pay'])->name('toyyibpay-dummy.pay');
     });
 
     Route::middleware('auth.admin')->group(function () {

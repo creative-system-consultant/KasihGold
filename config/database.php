@@ -84,8 +84,47 @@ return [
             'host' => env('DB_HOST', 'localhost'),
             'port' => env('DB_PORT', '1433'),
             'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
+            'username' => env('DB_USERNAME', 'cscusersa'),
             'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+
+        'arrahnudb' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL_ARRAHNU'),
+            'host' => env('DB_HOST_ARRAHNU', 'localhost'),
+            'port' => env('DB_PORT_ARRAHNU', '1433'),
+            'database' => env('DB_DATABASE_ARRAHNU', 'forge'),
+            'username' => env('DB_USERNAME_ARRAHNU', 'forge'),
+            'password' => env('DB_PASSWORD_ARRAHNU', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+
+        'siskopdb' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL_SISKOP'),
+            'host' => env('DB_HOST_SISKOP', 'localhost'),
+            'port' => env('DB_PORT_SISKOP', '1433'),
+            'database' => env('DB_DATABASE_SISKOP', 'forge'),
+            'username' => env('DB_USERNAME_SISKOP', 'forge'),
+            'password' => env('DB_PASSWORD_SISKOP', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
+
+        'koputradb' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL_KOPUTRA'),
+            'host' => env('DB_HOST_KOPUTRA', 'localhost'),
+            'port' => env('DB_PORT_KOPUTRA', '1433'),
+            'database' => env('DB_DATABASE_KOPUTRA', 'forge'),
+            'username' => env('DB_USERNAME_KOPUTRA', 'forge'),
+            'password' => env('DB_PASSWORD_KOPUTRA', ''),
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
@@ -123,7 +162,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_database_'),
+            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_database_'),
         ],
 
         'default' => [

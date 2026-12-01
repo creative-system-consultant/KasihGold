@@ -20,7 +20,7 @@
                 <li><a href="https://www.facebook.com/tabungAsnafKASIH" class="inline-block px-3 py-2 text-gray-500 no-underline hover:text-gray-600" target="_blank">Tabung Asnaf Kasih</a></li>
             </ul>
             <ul class="flex flex-col w-full p-0 font-medium text-left text-gray-700 list-none">
-                <li class="inline-block px-3 py-2 mt-5 font-bold tracking-wide text-gray-800 uppercase md:mt-0">Kasih Gold</li>
+                <li class="inline-block px-3 py-2 mt-5 font-bold tracking-wide text-gray-800 uppercase md:mt-0">CSC Gold</li>
                 <li><a href="{{route('aboutUs')}}" class="inline-block px-3 py-2 text-gray-500 no-underline hover:text-gray-600">About Us</a></li>
                 <li><a href="#sertai" class="inline-block px-3 py-2 text-gray-500 no-underline hover:text-gray-600">Join Us</a></li>
             </ul>
@@ -80,5 +80,5 @@
             </div>
         </div>
     </div>
-    <div class="pt-4 pt-6 mt-10 text-center text-gray-400 border-t border-gray-100">© {{ now()->format('Y') }} Kasih Gold. All rights reserved.</div>
+    <div class="pt-4 pt-6 mt-10 text-center text-gray-400 border-t border-gray-100">© {{ now()->format('Y') }} CSC Gold. All rights reserved.</div>
 </footer>

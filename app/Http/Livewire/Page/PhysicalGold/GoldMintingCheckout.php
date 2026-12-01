@@ -11,6 +11,7 @@ use App\Models\MintingGoldPrice;
 use Illuminate\Support\Str;
 use App\Models\States;
 use App\Models\ToyyibBills;
+use App\Services\ToyyibpayService;
 use Illuminate\Support\Facades\Http;
 
 class GoldMintingCheckout extends Component
@@ -98,7 +99,7 @@ class GoldMintingCheckout extends Component
         $option = array(
             'userSecretKey' => config('toyyibpay.key'),
             'categoryCode' => config('toyyibpay.category'),
-            'billName' => 'Kasih AP Digital',
+            'billName' => 'CSC Digital',
             'billDescription' => 'Digital Gold to Physical Gold Conversion Postage Fee',
             'billPriceSetting' => 1,
             'billPayorInfo' => 1,
@@ -116,9 +117,7 @@ class GoldMintingCheckout extends Component
             'billChargeToCustomer' => 1
         );
 
-        $url = 'https://dev.toyyibpay.com/index.php/api/createBill';
-        $response = Http::asForm()->post($url, $option);
-        $billCode = $response[0]['BillCode'];
+        $billCode = ToyyibpayService::createBill($option);
 
         ToyyibBills::create([
             'ref_payment'       => $refPayment,
@@ -182,7 +181,7 @@ class GoldMintingCheckout extends Component
         }
 
 
-        return redirect('https://dev.toyyibpay.com/' . $billCode);
+        return redirect(ToyyibpayService::paymentUrl($billCode));
     }
 
     public function render()

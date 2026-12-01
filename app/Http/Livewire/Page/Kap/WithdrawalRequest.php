@@ -16,50 +16,83 @@ use App\Models\ToyyibBills;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Storage;
 
 class WithdrawalRequest extends Component
 {
     use WithFileUploads;
 
     public $appid, $proofdoc;
+    public $showModal = false;
+    public $activeModal = null;
+    public $proofdocFilename;
+    public $proofdocPreview;
 
+    public function showModal($id)
+    {
+        $this->activeModal = $id;
+    }
+
+    public function closeModal()
+    {
+        $this->activeModal = null;
+    }
+
+    public function updatedProofdoc()
+    {
+        $this->validate([
+            'proofdoc' => 'file|image|max:4096', // 4MB Max, ensure it's an image
+        ]);
+
+        if ($this->proofdoc) {
+            $this->proofdocFilename = $this->proofdoc->getClientOriginalName();
+            $this->proofdocPreview = $this->proofdoc->temporaryUrl();
+        }
+    }
 
     public function outApp($appid)
     {
         $this->validate([
             'proofdoc' => 'required|file|max:4096', // 4MB Max
-
         ]);
 
         $outright = OutrightSell::where('id', $appid)->first();
 
         $outright->status = 1;
-        $outright->doc_1 = $this->proofdoc->storeAs('public/exit', $outright->id . '-Outright-ProofOfTransfer.jpg');;
+
+        // Store the file and get the path
+        $path = $this->proofdoc->store('exit', 'public');
+        $outright->doc_1 = $path;
+
         $outright->save();
 
         $goldOwnership = GoldbarOwnership::where('ex_id', $outright->id)->where('user_id', $outright->user_id)->get();
 
         foreach ($goldOwnership as $ownership) {
-
             $goldBar = Goldbar::where('id', $ownership->gold_id)->first();
             $goldBar->weight_occupied -= $ownership->weight;
             $goldBar->weight_vacant += $ownership->weight;
             $goldBar->save();
-
+            if ($ownership->financing_flag == 2) {
+                $ownership->financing_flag = 3;
+            }
             $ownership->ex_flag = 1;
             $ownership->save();
         }
 
-        session()->flash('success');
-        session()->flash('title', 'Success!');
-        session()->flash('message', 'Outright Sell has successfully approved!');
+        $this->closeModal();
+        $this->refreshComponent();
 
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'success',
+            'message' => 'Outright Sell has successfully approved!'
+        ]);
+
+        $this->reset('proofdoc');
     }
 
     public function outDec($appid)
     {
-
         $outright = OutrightSell::where('id', $appid)->first();
 
         $outright->status = 2;
@@ -68,16 +101,21 @@ class WithdrawalRequest extends Component
         $goldOwnership = GoldbarOwnership::where('ex_id', $outright->id)->where('user_id', $outright->user_id)->get();
 
         foreach ($goldOwnership as $ownership) {
+            if ($ownership->financing_flag == 2) {
+                $ownership->financing_flag = 1;
+            }
             $ownership->ex_flag = 2;
             $ownership->active_ownership = 1;
             $ownership->save();
         }
 
+        $this->closeModal();
+        $this->refreshComponent();
 
-        session()->flash('warning');
-        session()->flash('title', 'Declined!');
-        session()->flash('message', 'Outright Sell has been declined and the gold is returned back to their inventory!');
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'warning',
+            'message' => 'Outright Sell has been declined and the gold is returned back to their inventory!'
+        ]);
     }
 
     public function bbApp($appid)
@@ -106,10 +144,13 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('success');
-        session()->flash('title', 'Success!');
-        session()->flash('message', 'Buyback has successfully approved!');
-        return redirect('home');
+        $this->closeModal();
+        $this->refreshComponent();
+
+        $this->emit('message', [
+            'type' => 'success',
+            'message' => 'Buyback has successfully approved!'
+        ]);
     }
 
     public function bbDec($appid)
@@ -129,10 +170,13 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('warning');
-        session()->flash('title', 'Declined!');
-        session()->flash('message', 'Buyback has been declined and the gold is returned back to their inventory!');
-        return redirect('home');
+        $this->closeModal();
+        $this->refreshComponent();
+
+        $this->emit('message', [
+            'type' => 'warning',
+            'message' => 'Buyback has been declined and the gold is returned back to their inventory!'
+        ]);
     }
 
     public function pConvApp($appid)
@@ -157,14 +201,15 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('success');
-        session()->flash('title', 'Success!');
-        session()->flash('message', 'Physical Conversion has successfully approved and will reach at their doorstep soon!');
-
         Mail::to("hadikasihgold@gmail.com")->send(new PhysicalGoldExchange($phyConv, $toyyibBill));
 
+        $this->closeModal();
+        $this->refreshComponent();
 
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'success',
+            'message' => 'Physical Conversion has successfully approved and will reach at their doorstep soon!'
+        ]);
     }
 
     public function pConvDec($appid)
@@ -185,14 +230,13 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('warning');
-        session()->flash('title', 'Declined!');
-        session()->flash('message', 'Physical Conversion has been declined and the gold is returned back to their inventory!');
+        $this->closeModal();
+        $this->refreshComponent();
 
-        // Mail::to("mehmediskandar7@gmail.com")->send(new PhysicalGoldExchange($phyConv, $toyyibBill));
-
-
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'warning',
+            'message' => 'Physical Conversion has been declined and the gold is returned back to their inventory!'
+        ]);
     }
 
     public function gMintApp($appid)
@@ -222,14 +266,15 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('success');
-        session()->flash('title', 'Success!');
-        session()->flash('message', 'Gold Minting Request has successfully approved and will reach at their doorstep soon!');
-
         Mail::to("mehmediskandar7@gmail.com")->send(new PhysicalGoldExchange($goldMint, $toyyibBill));
 
+        $this->closeModal();
+        $this->refreshComponent();
 
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'success',
+            'message' => 'Gold Minting has successfully approved and will reach at their doorstep soon!'
+        ]);
     }
 
     public function gMintDec($appid)
@@ -255,14 +300,13 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('warning');
-        session()->flash('title', 'Declined!');
-        session()->flash('message', 'Gold Minting Request has been declined and the gold is returned back to their inventory!');
+        $this->closeModal();
+        $this->refreshComponent();
 
-        Mail::to("mehmediskandar7@gmail.com")->send(new PhysicalGoldExchange($goldMint, $toyyibBill));
-
-
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'warning',
+            'message' => 'Gold Minting Request has been declined and the gold is returned back to their inventory!'
+        ]);
     }
 
     public function SGOutApp($appid)
@@ -298,14 +342,13 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('success');
-        session()->flash('title', 'Success!');
-        session()->flash('message', 'Spot Gold Outright Request has successfully approved!');
+        $this->closeModal();
+        $this->refreshComponent();
 
-        // Mail::to("mehmediskandar7@gmail.com")->send(new PhysicalGoldExchange($goldMint, $toyyibBill));
-
-
-        return redirect('home');
+        $this->emit('message', [
+            'type' => 'success',
+            'message' => 'Spot Gold Outright Request has successfully approved!'
+        ]);
     }
 
     public function SGOutDec($appid)
@@ -329,25 +372,39 @@ class WithdrawalRequest extends Component
             $ownership->save();
         }
 
-        session()->flash('warning');
-        session()->flash('title', 'Declined!');
-        session()->flash('message', 'Spot Gold Outright Request has declined and the gold is returned back to their inventory!');
+        $this->closeModal();
+        $this->refreshComponent();
 
+        $this->emit('message', [
+            'type' => 'warning',
+            'message' => 'Spot Gold Outright Request has been declined and the gold is returned back to their inventory!'
+        ]);
+    }
 
-        // Mail::to("mehmediskandar7@gmail.com")->send(new PhysicalGoldExchange($goldMint, $toyyibBill));
-
-
-        return redirect('home');
+    public function refreshComponent()
+    {
+        $this->emit('refreshComponent');
     }
 
     public function render()
     {
+        $outright = OutrightSell::where('status', 0)->paginate(5);
+        $buybacks = BuyBack::where('status', 0)->paginate(5);
+        $physical = PhysicalConvert::where('status', 0)->paginate(5);
+        $spotgold = GoldMinting::where('status', 0)->paginate(5);
+        $spotgoldO = outrightSG::where('status', 0)->paginate(5);
+
         return view('livewire.page.kap.withdrawal-request', [
-            'outright' => OutrightSell::where('status', 0)->paginate(5),
-            'buybacks' => BuyBack::where('status', 0)->paginate(5),
-            'physical' => PhysicalConvert::where('status', 0)->paginate(5),
-            'spotgold' => GoldMinting::where('status', 0)->paginate(5),
-            'spotgoldO' => outrightSG::where('status', 0)->paginate(5),
+            'outright' => $outright,
+            'buybacks' => $buybacks,
+            'physical' => $physical,
+            'spotgold' => $spotgold,
+            'spotgoldO' => $spotgoldO,
+            'outrightCount' => OutrightSell::where('status', 0)->count(),
+            'buybacksCount' => BuyBack::where('status', 0)->count(),
+            'physicalCount' => PhysicalConvert::where('status', 0)->count(),
+            'spotgoldCount' => GoldMinting::where('status', 0)->count(),
+            'spotgoldOCount' => outrightSG::where('status', 0)->count(),
         ]);
     }
 }

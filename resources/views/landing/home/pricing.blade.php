@@ -1,6 +1,6 @@
 <div class="px-8 py-10 md:py-16 lg:py-24 xl:py-40 xl:px-0 bg-gradient-to-r from-yellow-400 to-yellow-200">
     <div id="sertai" class="container flex flex-col items-center h-full max-w-6xl mx-auto">
-        <h3 data-aos="fade-left" class="w-full max-w-3xl px-5 mt-2 text-2xl font-black leading-tight text-center text-gray-900 sm:mt-0 sm:px-0 sm:text-6xl md:px-0">Let's join us at Kasih Gold now!</h3>
+        <h3 data-aos="fade-left" class="w-full max-w-3xl px-5 mt-2 text-2xl font-black leading-tight text-center text-gray-900 sm:mt-0 sm:px-0 sm:text-6xl md:px-0">Let's join us at CSC Gold now!</h3>
         <div  data-aos="zoom-in" class="max-w-full md:max-w-6xl sm:px-8">
             <div class="max-w-full md:max-w-6xl sm:px-8">
                 <div class="relative flex flex-col items-center lg:flex-row">
@@ -8,7 +8,7 @@
                     <div class="relative z-0 w-11/12 max-w-sm my-8 rounded-lg sm:w-full lg:w-1/3 sm:my-5 md:-mr-4">
                         <div class="overflow-hidden text-black border-t rounded-lg shadow-sm bg-gradient-to-br from-gray-50 via-gray-200 to-gray-400">
                             <div class="block max-w-sm px-8 mx-auto mt-5 text-sm text-left text-black sm:text-md lg:px-6">
-                                <h3 class="p-3 text-lg font-bold tracking-wide text-center uppercase">ASNAF KASIH GOLD</h3>
+                                <h3 class="p-3 text-lg font-bold tracking-wide text-center uppercase">ASNAF CSC Gold</h3>
                                 <h4 class="flex items-center justify-center pb-6 text-4xl font-bold text-center text-gray-900"><span class="mr-1 -ml-2 text-lg text-gray-700">RM</span>199</h4>
                                 <p class="text-sm text-center text-gray-600">This package entitles you with benefits such as:</p>
                             </div>
@@ -110,7 +110,7 @@
                     <div class="relative z-0 w-11/12 max-w-sm my-8 rounded-lg shadow-lg sm:w-full lg:w-1/3 sm:my-5 md:-ml-4">
                         <div class="overflow-hidden text-black rounded-lg shadow-lg bg-gradient-to-br from-gray-50 via-gray-200 to-gray-400 ">
                             <div class="block max-w-sm px-8 mx-auto mt-5 text-sm text-left text-black sm:text-md lg:px-8">
-                                <h3 class="p-3 pb-1 text-lg font-bold tracking-wide text-center uppercase">KASIH GOLD STUDENT</h3>
+                                <h3 class="p-3 pb-1 text-lg font-bold tracking-wide text-center uppercase">CSC Gold STUDENT</h3>
                                 <h4 class="flex items-center justify-center pb-6 text-4xl font-bold text-center text-gray-900"><span class="mr-1 -ml-2 text-lg text-gray-700">RM</span>199</h4>
                                 <p class="pl-2 text-sm text-center text-gray-600">Registering with this package will grant you benefits such as:</p>
                             </div>

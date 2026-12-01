@@ -21,29 +21,35 @@
                     <a href="#" class="inline-flex items-center w-full px-4 py-2 text-base font-semibold text-gray-500 reportMenu hover:text-yellow-400"
                         x-on:click.prevent="active = 0 , open = false">
                         <x-heroicon-o-clipboard-list class="w-4 h-4 mr-2"/>
-                        <span>Sell List</span>
+                        <span>Outright Sell</span>
+                        <span class="ml-auto px-2 py-1 text-base font-bold text-red-500">{{ $outrightCount }}</span>
                     </a>
                     <a href="#" class="inline-flex items-center w-full px-4 py-2 text-base font-semibold text-gray-500 reportMenu hover:text-yellow-400"
                         x-on:click.prevent="active = 1, open = false">
                         <x-heroicon-o-login class="w-4 h-4 mr-2"/>
                         <span>Buyback</span>
+                        <span class="ml-auto px-2 py-1 text-base font-bold text-red-500">{{ $buybacksCount }}</span>
                     </a>
                     <a href="#" class="inline-flex items-center w-full px-4 py-2 text-base font-semibold text-gray-500 reportMenu hover:text-yellow-400"
                         x-on:click.prevent="active = 2, open = false">
                         <x-heroicon-o-presentation-chart-bar class="w-4 h-4 mr-2"/>
                         <span>Physical conversion</span>
+                        <span class="ml-auto px-2 py-1 text-base font-bold text-red-500">{{ $physicalCount }}</span>
                     </a>
                     <a href="#" class="inline-flex items-center w-full px-4 py-2 text-base font-semibold text-gray-500 reportMenu hover:text-yellow-400"
                         x-on:click.prevent="active = 3, open = false">
                         <x-heroicon-o-presentation-chart-bar class="w-4 h-4 mr-2"/>
                         <span>Gold Minting</span>
+                        <span class="ml-auto px-2 py-1 text-base font-bold text-red-500">{{ $spotgoldCount }}</span>
                     </a>
                     <a href="#" class="inline-flex items-center w-full px-4 py-2 text-base font-semibold text-gray-500 reportMenu hover:text-yellow-400"
                     x-on:click.prevent="active = 4, open = false">
                         <x-heroicon-o-presentation-chart-bar class="w-4 h-4 mr-2"/>
-                        <span>Outright Spot Gold</span>
+                        <span>Outright Sell Spot Gold</span>
+                        <span class="ml-auto px-2 py-1 text-base font-bold text-red-500">{{ $spotgoldOCount }}</span>
                     </a>
                 </x-slider>
+
             </div>
 
 
@@ -76,10 +82,10 @@
                                             <p>{{ $loop->iteration  }}</p>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                                            <p>{{$outlist->user->name}}</p>
+                                            <p>{{$outlist->hasFinancingFlag() ? $outlist->userDefault->name : $outlist->user->name}}</p>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
-                                            <p>{{$outlist->user->email}}</p>
+                                            <p>{{$outlist->hasFinancingFlag() ? $outlist->userDefault->email : $outlist->user->email}}</p>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-xs font-medium text-gray-700 ">
                                             <p>RM {{number_format($outlist->surrendered_amount,2)}}</p>
@@ -91,36 +97,34 @@
                                             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-{{ ($outlist->status == 1) ? 'green' : 'yellow'}}-100 text-{{ ($outlist->status == 1) ? 'green' : 'yellow'}}-800">{{ ($outlist->status == 1) ? 'Successful': 'Pending'}}</div>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-sm font-medium text-gray-700 ">
-                                            <div class="flex" x-data="{ openShow: false ,  openModal : false}">
-
-                                                <a href="#detail_{{$outlist->id}}" @click="openShow = true"
-                                                    class="inline-flex items-center px-4 py-2 mr-1 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
-                                                        <x-heroicon-o-eye class="w-5 h-5 mr-1" />
-                                                        Show
+                                            <div>
+                                                <a href="#" wire:click.prevent="showModal({{ $outlist->id }})"
+                                                    class="inline-flex items-center px-4 py-2 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
+                                                    <x-heroicon-o-eye class="w-5 h-5 mr-1" />
+                                                    Show
                                                 </a>
 
-                                                <! -- Start modal Show -->
-                                                <x-general.modal modalActive="openShow" title="Electronic Fund Transfer" modalSize="lg">
-                                                    <x-form.basic-form >
+                                                <x-general.modal modalActive="$wire.activeModal === {{ $outlist->id }}" title="Electronic Fund Transfer" modalSize="lg">
+                                                    <x-form.basic-form>
                                                         <x-slot name="content">
                                                             <div class="p-4 mt-4 leading-4">
                                                                 <div class="h-full">
                                                                     <h2 class="text-lg font-bold">Customer Bank Information</h2>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$outlist->user->bank->acc_holder_name}}"
+                                                                            <input disabled type="text" value="{{ $outlist->hasFinancingFlag() ? $outlist->userDefault->bank->acc_holder_name : $outlist->user->bank->acc_holder_name ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$outlist->user->bank->swift_code}}"
+                                                                            <input disabled type="text" value="{{ $outlist->hasFinancingFlag() ? $outlist->userDefault->bank->swift_code : $outlist->user->bank->swift_code ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$outlist->user->bank->acc_no}}"
+                                                                            <input disabled type="text" value="{{ $outlist->hasFinancingFlag() ? $outlist->userDefault->bank->acc_no : $outlist->   user->bank->acc_no ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
@@ -135,24 +139,47 @@
 
                                                                     <h2 class="mt-5 text-lg font-bold">Proof of Transfer</h2>
 
-                                                                    <div class="flex mt-5">
-                                                                        <label for="product-img1"
-                                                                            class="w-full p-10 text-center {{ ($errors->has('proofdoc')) ? 'bg-red-400  hover:bg-red-500': 'bg-gray-200  hover:bg-gray-300' }} rounded-lg shadow cursor-pointer hover:bg-gray-300 group">
-                                                                            
-                                                                                <span
-                                                                                    class="inline-flex items-center font-medium {{ ($errors->has('proofdoc')) ? 'text-red-400 ': 'text-gray-600' }} {{ ($errors->has('proofdoc')) ? 'group-hover:text-red-500': 'group-hover:text-gray-700' }}">
-                                                                                    <x-heroicon-o-plus-circle class="w-10 h-10 mr-2 {{ ($errors->has('proofdoc')) ? 'text-red-600 ': 'text-yellow-400' }} " />
-                                                                                </span>
-                                                                        </label>
-                                                                        <input type="file" class="absolute invisible pointer-events-none" id="product-img1"
-                                                                            name="product-img1" wire:model="proofdoc">
+                                                                    <div x-data="{ isUploading: false, progress: 0 }" 
+                                                                         x-on:livewire-upload-start="isUploading = true"
+                                                                         x-on:livewire-upload-finish="isUploading = true; progress = 100"
+                                                                         x-on:livewire-upload-error="isUploading = false"
+                                                                         x-on:livewire-upload-progress="progress = $event.detail.progress">
+                                                                        <div class="flex mt-5">
+                                                                            <label for="proofdoc-{{ $outlist->id }}"
+                                                                                class="w-full p-10 text-center {{ ($errors->has('proofdoc')) ? 'bg-red-400  hover:bg-red-500': 'bg-gray-200  hover:bg-gray-300' }} rounded-lg shadow cursor-pointer hover:bg-gray-300 group">
+                                                                                @if($proofdocPreview)
+                                                                                    <img src="{{ $proofdocPreview }}" alt="Preview" class="mx-auto mb-4 max-h-40 object-cover">
+                                                                                @else
+                                                                                    <span class="inline-flex items-center font-medium {{ ($errors->has('proofdoc')) ? 'text-red-400 ': 'text-gray-600' }} {{ ($errors->has('proofdoc')) ? 'group-hover:text-red-500': 'group-hover:text-gray-700' }}">
+                                                                                        <x-heroicon-o-plus-circle class="w-10 h-10 mr-2 {{ ($errors->has('proofdoc')) ? 'text-red-600 ': 'text-yellow-400' }} " />
+                                                                                        <span>Upload Proof of Transfer</span>
+                                                                                    </span>
+                                                                                @endif
+                                                                            </label>
+                                                                            <input type="file" class="hidden" id="proofdoc-{{ $outlist->id }}"
+                                                                                wire:model="proofdoc" accept="image/*">
+                                                                        </div>
+
+                                                                        <!-- Progress Bar -->
+                                                                        <div x-show="isUploading || progress === 100" class="mt-2">
+                                                                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                                                                <div class="bg-blue-600 h-2.5 rounded-full" x-bind:style="`width: ${progress}%`"></div>
+                                                                            </div>
+                                                                            <p class="mt-2 text-sm text-gray-500" x-text="progress === 100 ? 'Upload complete' : `Upload progress: ${progress}%`"></p>
+                                                                        </div>
+
+                                                                        @if($proofdocFilename)
+                                                                            <p class="mt-2 text-sm text-gray-600">File: {{ $proofdocFilename }}</p>
+                                                                        @endif
+
+                                                                        @error('proofdoc') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                                                                     </div>
                                                                 </div>
                                                                 <div class="flex justify-end mt-4">
-                                                                    <button wire:click="outDec({{$outlist->id}})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
+                                                                    <button wire:click.prevent="outDec({{ $outlist->id }})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
                                                                         Decline
                                                                     </button>
-                                                                    <button wire:click="outApp({{$outlist->id}})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
+                                                                    <button wire:click.prevent="outApp({{ $outlist->id }})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
                                                                         Approve
                                                                     </button>
                                                                 </div>
@@ -227,35 +254,34 @@
                                             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-{{ ($buyback->status == 1) ? 'green' : 'yellow'}}-100 text-{{ ($buyback->status == 1) ? 'green' : 'yellow'}}-800">{{ ($buyback->status == 1) ? 'Successful': 'Pending'}}</span>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-sm font-medium text-gray-700 ">
-                                            <div x-data="{ openShow: false}">
-                                                <a href="#detail_{{$buyback->id}}" @click="openShow = true"
+                                            <div>
+                                                <a href="#" wire:click.prevent="showModal({{ $buyback->id }})"
                                                     class="inline-flex items-center px-4 py-2 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
                                                     <x-heroicon-o-eye class="w-5 h-5 mr-1" />
                                                     Show
                                                 </a>
 
-                                                {{-- Start modal Show --}}
-                                                <x-general.modal modalActive="openShow" title="Electronic Fund Transfer" modalSize="lg">
-                                                    <x-form.basic-form >
+                                                <x-general.modal modalActive="$wire.activeModal === {{ $buyback->id }}" title="Electronic Fund Transfer" modalSize="lg">
+                                                    <x-form.basic-form>
                                                         <x-slot name="content">
                                                             <div class="p-4 mt-4 leading-4">
                                                                 <div class="h-full">
                                                                     <h2 class="text-lg font-bold">Customer Bank Information</h2>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$buyback->user->bank->acc_holder_name}}"
+                                                                            <input disabled type="text" value="{{ $buyback->user->bank->acc_holder_name ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$buyback->user->bank->swift_code}}"
+                                                                            <input disabled type="text" value="{{ $buyback->user->bank->swift_code ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
                                                                     <div class="mt-5">
                                                                         <div class="flex mt-1 mb-2 rounded-md shadow-sm">
-                                                                            <input disabled type="text" value="{{$buyback->user->bank->acc_no}}"
+                                                                            <input disabled type="text" value="{{ $buyback->user->bank->acc_no ?? 'N/A' }}"
                                                                                 class="block w-full text-gray-400 transition duration-150 ease-in-out form-input sm:text-sm sm:leading-5">
                                                                         </div>
                                                                     </div>
@@ -291,10 +317,10 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="flex justify-end mt-4">
-                                                                    <button wire:click="bbDec({{$buyback->id}})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
+                                                                    <button wire:click="bbDec({{ $buyback->id }})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
                                                                         Decline
                                                                     </button>
-                                                                    <button wire:click="bbApp({{$buyback->id}})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
+                                                                    <button wire:click="bbApp({{ $buyback->id }})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
                                                                         Approve
                                                                     </button>
                                                                 </div>
@@ -302,7 +328,6 @@
                                                         </x-slot>
                                                     </x-form.basic-form>
                                                 </x-general.modal>
-                                                {{-- End modal Show --}}
                                             </div>
                                         </x-table.table-body>
                                     </tr>
@@ -368,16 +393,15 @@
                                             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-{{ ($physicals->status == 1) ? 'green' : 'yellow'}}-100 text-{{ ($physicals->status == 1) ? 'green' : 'yellow'}}-800">{{ ($physicals->status == 1) ? 'Successful': 'Pending'}}</span>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-sm font-medium text-gray-700 ">
-                                            <div x-data="{ openShow: false}">
-                                                <a href="#detail_{{$physicals->id}}" @click="openShow = true"
+                                            <div>
+                                                <a href="#" wire:click.prevent="showModal({{ $physicals->id }})"
                                                     class="inline-flex items-center px-4 py-2 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
                                                     <x-heroicon-o-eye class="w-5 h-5 mr-1" />
                                                     Show
                                                 </a>
 
-                                                {{-- Start modal Show --}}
-                                                <x-general.modal modalActive="openShow" title="Physical Conversion" modalSize="lg">
-                                                    <x-form.basic-form >
+                                                <x-general.modal modalActive="$wire.activeModal === {{ $physicals->id }}" title="Physical Conversion" modalSize="lg">
+                                                    <x-form.basic-form>
                                                         <x-slot name="content">
                                                             <div class="p-4 mt-4 leading-4">
                                                                 <div class="h-full">
@@ -421,10 +445,10 @@
                                                                 </div>
 
                                                                 <div class="flex justify-end mt-4">
-                                                                    <button wire:click="pConvDec({{$physicals->id}})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
+                                                                    <button wire:click="pConvDec({{ $physicals->id }})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
                                                                         Decline
                                                                     </button>
-                                                                    <button wire:click="pConvApp({{$physicals->id}})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
+                                                                    <button wire:click="pConvApp({{ $physicals->id }})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
                                                                         Approve
                                                                     </button>
                                                                 </div>
@@ -432,7 +456,6 @@
                                                         </x-slot>
                                                     </x-form.basic-form>
                                                 </x-general.modal>
-                                                {{-- End modal Show --}}
                                             </div>
                                         </x-table.table-body>
                                     </tr>
@@ -494,16 +517,15 @@
                                             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-{{ ($spotgolds->status == 1) ? 'green' : 'yellow'}}-100 text-{{ ($spotgolds->status == 1) ? 'green' : 'yellow'}}-800">{{ ($spotgolds->status == 1) ? 'Successful': 'Pending'}}</span>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-sm font-medium text-gray-700 ">
-                                            <div x-data="{ openShow: false}">
-                                                <a href="#detail_{{$spotgolds->id}}" @click="openShow = true"
+                                            <div>
+                                                <a href="#" wire:click.prevent="showModal({{ $spotgolds->id }})"
                                                     class="inline-flex items-center px-4 py-2 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
                                                     <x-heroicon-o-eye class="w-5 h-5 mr-1" />
                                                     Show
                                                 </a>
 
-                                                {{-- Start modal Show --}}
-                                                <x-general.modal modalActive="openShow" title="Gold Minting Request" modalSize="lg">
-                                                    <x-form.basic-form >
+                                                <x-general.modal modalActive="$wire.activeModal === {{ $spotgolds->id }}" title="Gold Minting Request" modalSize="lg">
+                                                    <x-form.basic-form>
                                                         <x-slot name="content">
                                                             <div class="p-4 mt-4 leading-4">
                                                                 <div class="h-full">
@@ -540,10 +562,10 @@
                                                                 </div>
 
                                                                 <div class="flex justify-end mt-4">
-                                                                    <button wire:click="gMintDec({{$spotgolds->id}})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
+                                                                    <button wire:click="gMintDec({{ $spotgolds->id }})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
                                                                         Decline
                                                                     </button>
-                                                                    <button wire:click="gMintApp({{$spotgolds->id}})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
+                                                                    <button wire:click="gMintApp({{ $spotgolds->id }})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
                                                                         Approve
                                                                     </button>
                                                                 </div>
@@ -551,7 +573,6 @@
                                                         </x-slot>
                                                     </x-form.basic-form>
                                                 </x-general.modal>
-                                                {{-- End modal Show --}}
                                             </div>
                                         </x-table.table-body>
                                     </tr>
@@ -613,16 +634,15 @@
                                             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-{{ ($itemSG->status == 1) ? 'green' : 'yellow'}}-100 text-{{ ($itemSG->status == 1) ? 'green' : 'yellow'}}-800">{{ ($itemSG->status == 1) ? 'Successful': 'Pending'}}</span>
                                         </x-table.table-body>
                                         <x-table.table-body colspan="" class="text-sm font-medium text-gray-700 ">
-                                            <div x-data="{ openShow: false}">
-                                                <a href="#detail_{{$itemSG->id}}" @click="openShow = true"
+                                            <div>
+                                                <a href="#" wire:click.prevent="showModal({{ $itemSG->id }})"
                                                     class="inline-flex items-center px-4 py-2 font-semibold text-white bg-orange-400 rounded-lg hover:bg-orange-500 focus:outline-none">
                                                     <x-heroicon-o-eye class="w-5 h-5 mr-1" />
                                                     Show
                                                 </a>
 
-                                                {{-- Start modal Show --}}
-                                                <x-general.modal modalActive="openShow" title="Electronic Fund Transfer" modalSize="lg">
-                                                    <x-form.basic-form >
+                                                <x-general.modal modalActive="$wire.activeModal === {{ $itemSG->id }}" title="Electronic Fund Transfer" modalSize="lg">
+                                                    <x-form.basic-form>
                                                         <x-slot name="content">
                                                             <div class="p-4 mt-4 leading-4">
                                                                 <div class="h-full">
@@ -670,10 +690,10 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="flex justify-end mt-4">
-                                                                    <button wire:click="SGOutDec({{$itemSG->id}})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
+                                                                    <button wire:click="SGOutDec({{ $itemSG->id }})" class="flex px-4 py-2 mr-2 text-sm font-bold text-white bg-red-600 rounded focus:outline-none hover:bg-red-500">
                                                                         Decline
                                                                     </button>
-                                                                    <button wire:click="SGOutApp({{$itemSG->id}})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
+                                                                    <button wire:click="SGOutApp({{ $itemSG->id }})" class="flex px-4 py-2 text-sm font-bold text-white bg-green-600 rounded focus:outline-none hover:bg-green-500">
                                                                         Approve
                                                                     </button>
                                                                 </div>
@@ -681,7 +701,6 @@
                                                         </x-slot>
                                                     </x-form.basic-form>
                                                 </x-general.modal>
-                                                {{-- End modal Show --}}
                                             </div>
                                         </x-table.table-body>
                                     </tr>
@@ -701,3 +720,28 @@
         </div>
     </div>
 </div>
+
+
+@push('js')
+    <script>
+        window.livewire.on('message', message => {
+            Swal.fire({
+                icon: message.type,
+                title: message.message,
+                showConfirmButton: false,
+                timer: 2500
+            });
+        });
+
+        window.livewire.on('refreshComponent', () => {
+            Livewire.emit('$refresh');
+        });
+
+        // Prevent default form submission
+        document.addEventListener('submit', function(e) {
+            if (e.target.hasAttribute('wire:submit.prevent')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+@endpush

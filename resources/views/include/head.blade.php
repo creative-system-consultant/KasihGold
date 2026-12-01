@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <!-- Logged user ID -->
     <meta name="userId" content="{{ auth()->user()->id }}">
-    <title>Kasih Gold</title>
+    <title>CSC Gold</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
@@ -80,7 +80,7 @@
 
         @media (min-width: 1280px){
             .container {
-                max-width:  1420px !important;
+                max-width:  2420px !important;
             }
         }
     </style>

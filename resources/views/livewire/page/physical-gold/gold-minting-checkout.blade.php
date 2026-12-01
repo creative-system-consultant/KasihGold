@@ -11,18 +11,18 @@
                                <div class="pb-8">
                                    <div class="lg:w-full">
                                        <div>
-                                           <h4 class="text-base text-gray-600 font-medium">Billing Details</h4>
+                                           <h4 class="text-base font-medium text-gray-600">Billing Details</h4>
                                            <div class="mt-4" x-data="{ accordion: 0 }">
-                                               
+
                                                <div class="overflow-hidden bg-white">
-                                                   <div class="border-2 px-4 py-4">
+                                                   <div class="px-4 py-4 border-2">
                                                        <x-form.basic-form>
                                                            <x-slot name="content">
                                                                <div class="grid gap-1 lg:grid-cols-1 sm:grid-cols-1">
-                                                                   <x-form.input label="Name" wire:model.defer="name" value="name"/>
+                                                                   <x-form.input label="Name" wire:model.defer="name" value="name" placeholder=""/>
                                                                </div>
                                                                <div class="grid gap-2 lg:grid-cols-1 sm:grid-cols-1">
-                                                                   <x-form.input label="Phone Number" wire:model.defer="phone1" value="phone1"/>
+                                                                   <x-form.input label="Phone Number" wire:model.defer="phone1" value="phone1" placeholder=""/>
                                                                    <div class="grid gap-2 lg:grid-cols-1 sm:grid-cols-1">
                                                                        <x-form.address class="" label="Address" value1="address1" value2="address2" value3="address3" value4="town" value5="postcode" value6="state" :state="$states" condition="state"/>
                                                                    </div>
@@ -36,10 +36,10 @@
                                    </div>
                                </div>
 
-                           
+
 
                                <div class="flex items-center justify-end mt-2">
-                                   <button class="flex items-center px-3 py-2 bg-green-500 text-white text-sm font-medium rounded-md hover:bg-green-600 focus:outline-none">
+                                   <button class="flex items-center px-3 py-2 text-sm font-medium text-white bg-green-500 rounded-md hover:bg-green-600 focus:outline-none">
                                        <x-heroicon-o-clipboard-check class="w-5 h-5 mr-2" />
                                        <span>COMPLETE ORDER</span>
                                    </button>
@@ -55,15 +55,15 @@
                                     <h3 class="font-medium text-gray-700">Minting Spot Gold </h3>
                                 </div>
 
-                                
-                                
+
+
                                     <div class="flex justify-between pb-4 mt-6 border-b-2">
                                         <div class="flex">
                                             <img class="object-cover w-20 h-20 rounded"
                                                 src="{{ asset('img/product/1/9/d1.png') }}"
                                                 alt="">
                                             <div class="mx-3 my-3">
-                                                <h3 class="text-sm text-gray-600">Kasih AP Gold Wafer</h3>
+                                                <h3 class="text-sm text-gray-600">CSC Gold Wafer</h3>
                                                 <h4 class="text-sm text-gray-600"><b>{{$GoldMintQTY}} gram</b></h4>
                                             </div>
                                         </div>
@@ -97,7 +97,7 @@
                                             <td class="pt-2 text-lg font-semibold text-right">{{$MintingCost + 10 + 1}}</td>
                                         </tr>
                                     </table>
-                                
+
                             </div>
                         </div>
                     </div>
