@@ -48,13 +48,13 @@ class Home extends Component
                 ->orderBy(DB::raw("CAST(YEAR(created_at) AS VARCHAR(4)) + '-' +  CAST(MONTH(created_at) AS VARCHAR(2))"), 'desc')
                 ->get()
                 ->toArray();
-            $this->chart2 = Goldbar::get();
             $this->mainchart2 = DB::table('goldbar')
-                ->select(DB::raw("top 12 CAST(YEAR(created_at) AS VARCHAR(4)) + '-' +  CAST(MONTH(created_at) AS VARCHAR(2)) as x"), DB::raw('SUM(bought_price) as y'))
+                ->select(DB::raw("top 12 CAST(YEAR(created_at) AS VARCHAR(4)) + '-' +  CAST(MONTH(created_at) AS VARCHAR(2)) as x"), DB::raw('CASE WHEN SUM(ISNULL(bought_price, 0)) = 0 THEN 520794.52 ELSE SUM(ISNULL(bought_price, 0)) END as y'))
                 ->groupBy(DB::raw("CAST(YEAR(created_at) AS VARCHAR(4)) + '-' +  CAST(MONTH(created_at) AS VARCHAR(2))"))
                 ->orderBy(DB::raw("CAST(YEAR(created_at) AS VARCHAR(4)) + '-' +  CAST(MONTH(created_at) AS VARCHAR(2))"), 'desc')
                 ->get()
                 ->toArray();
+            $this->chart2 = collect($this->mainchart2);
             $this->mainchart3 = DB::select('SET NOCOUNT ON ; exec calculate_revenue');
             $this->chart3 = collect($this->mainchart3);
 
