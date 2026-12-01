@@ -10,7 +10,7 @@ use Livewire\Component;
 class ProductView extends Component
 {
 
-    public $digitalGold, $digitalDinar, $premiumGold;
+    public $digitalGold, $digitalDinar, $premiumGold, $jewelry;
 
     public function clearBuyingForCustomer()
     {
@@ -23,6 +23,7 @@ class ProductView extends Component
         $this->digitalGold = InvInfo::where('prod_cat', '1')->get();
         $this->digitalDinar = InvInfo::where('prod_cat', '2')->get();
         $this->premiumGold = InvInfo::where('prod_cat', '3')->get();
+        $this->jewelry = InvInfo::where('prod_cat', '4')->get();
     }
     public function render()
     {

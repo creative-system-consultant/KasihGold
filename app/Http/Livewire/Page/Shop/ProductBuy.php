@@ -19,6 +19,7 @@ use App\Models\SnapNPay;
 use App\Models\States;
 use App\Models\ToyyibBills;
 use App\Models\User;
+use App\Services\ToyyibpayService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
@@ -151,9 +152,7 @@ class ProductBuy extends Component
             'billChargeToCustomer' => 1
         );
 
-        $url = 'https://dev.toyyibpay.com/index.php/api/createBill';
-        $response = Http::asForm()->post($url, $option);
-        $billCode = $response[0]['BillCode'];
+        $billCode = ToyyibpayService::createBill($option);
 
         // if promo code applied
         if ($this->apply_code) {
@@ -234,7 +233,7 @@ class ProductBuy extends Component
         // Clear the session after successful purchase
         Session::forget(['buying_for_customer_id', 'buying_for_customer_name']);
 
-        return redirect('https://dev.toyyibpay.com/' . $billCode);
+        return redirect(ToyyibpayService::paymentUrl($billCode));
     }
 
     public function buySnapNpay()

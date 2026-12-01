@@ -211,6 +211,10 @@ Route::middleware('auth')->group(function () {
         Route::get('toyyibpay-status-conv', [ToyyibpayController::class, 'paymentStatusConv'])->name('toyyibpay-status-conv');
         Route::get('toyyibpay-status-gMint', [ToyyibpayController::class, 'paymentStatusMint'])->name('toyyibpay-status-gMint');
         Route::get('toyyibpay-status', [ToyyibpayController::class, 'paymentStatusBuy'])->name('toyyibpay-status-buy');
+
+        // Dummy ToyyibPay gateway (only active when TOYYIBPAY_DUMMY=true)
+        Route::get('toyyibpay-dummy/{billCode}', [\App\Http\Controllers\ToyyibpayDummyController::class, 'show'])->name('toyyibpay-dummy');
+        Route::post('toyyibpay-dummy/{billCode}', [\App\Http\Controllers\ToyyibpayDummyController::class, 'pay'])->name('toyyibpay-dummy.pay');
     });
 
     Route::middleware('auth.admin')->group(function () {
